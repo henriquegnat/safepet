@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Pet</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    </style>
+</head>
+
+<body>
+    <section class="main">
+        <nav>
+            <img src="img/safe-pet.png" alt="Logo da Safe Pet" class="logo-safepet">
+
+            <div class="nav-links" id="nav-links">
+                <button class="close-menu" id="close-menu" aria-label="Fechar menu">&times;</button>
+                
+                <section class="menu">
+                    <a href="#sobre">Sobre</a> <a href="#planos">Planos</a>
+                    <a href="#funcionalidades">Funcionalidades</a>
+                </section>
+                <section class="login">
+                    <a href="#" id="login-link">Login</a>
+                    <section class="cadastrar">
+                        <button class="cadastrar_button">
+                            <a href="#" id="cadastrar-link">Cadastrar</a>
+                        </button>
+                    </section>
+                </section>
+            </div>
+
+            <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+        <main class="mainContent">
+            <section class="mainTexto">
+                <h1 class="mainH1">A <span class="mainSpan">coleira inteligente</span> que cuida do seu pet em tempo
+                    real!
+                </h1>
+                <p class="mainP">Monitore a saúde, localização e bem-estar do seu melhor amigo de forma simples e
+                    prática
+                    pelo app.</p>
+                <button class="mainButton"><a href="#planos">Conheça os planos</a></button>
+            </section>
+            <section class="mainImage">
+                <div class="quadradoDeg"><img src="img/golden-landing-page.png"
+                        alt="Golden simpático usando a coleira da Safe Pet"></div>
+            </section>
+        </main>
+        <section class="arrow"><img src="img/flecha-baixo.png" alt="Seta para baixo" class="downArrow"></section>
+    </section>
+
+    
+    <section class="beneficios" id="planos">
+        <h2>Benefícios Principais</h2>
+        <section class="beneficiosCards fade-in">
+
+            <section class="cardRastreamento">
+                <img src="img/icon-map-landing-page.png" alt="Icone de um mapa">
+                <p class="rastreamentoTitle">Rastreamento em tempo real</p>
+                <p class="rastreamentoText">Saiba sempre onde seu pet está.</p>
+            </section>
+
+            <section class="cardMonitoramento">
+                <img src="img/saude-landingpage.png" alt="Icone de um coração">
+                <p class="monitoramentoTitle" id="monitoramentoTitle">Monitoramento de saúde</p>
+                <p class="monitoramentoText">Acompanhe atividade e sinais vitais.</p>
+            </section>
+
+            <section class="cardAlerta">
+                <img src="img/alerta-landingpage.png" alt="Icone de um sino">
+                <p class="alertaTitle" id="alertaTitle">Alertas imediatos</p>
+                <p class="alertaText" id="alertaText">Receba notificações no surgimento de anomalias.</p>
+            </section>
+        </section>
+        <section class="arrow"><img src="img/flecha-baixo.png" alt="Seta para baixo" class="downArrow"></section>
+    </section>
+
+    <section class="beneficiosBaixo fade-in" id="funcionalidades">
+
+        <aside class="beneficiosImg">
+            <img src="img/celulares-landingpage.png" alt="3 celulares exibindo as telas do aplicativo da Safe Pet"
+                class="celulares-landingpage">
+            <img src="img/sorriso-landing.png" alt="" class="elipse">
+        </aside>
+
+        <article class="beneficiosText">
+            <h3>Integração com app</h3>
+            <p>Todas as informações ficam centralizadas em um aplicativo simples e intuitivo. </p>
+            <p>Acompanhe em tempo real os dados do seu pet e receba notificações importantes de forma prática, sempre à
+                mão.</p>
+
+            <div class="beneficiosButtons">
+                <a href="#" class="buttonApp" aria-label="Baixar na App Store">
+                    <img src="img/ios-icon.png" alt="Logo Apple App Store">
+                    <div class="textApp">
+                        <p>Disponível na</p>
+                        <p>APP STORE</p>
+                    </div>
+                </a>
+
+                <a href="#" class="buttonPlay" aria-label="Baixar na Google Play Store">
+                    <img src="img/playstore-icon.png" alt="Logo Google Play Store">
+                    <div class="textApp">
+                        <p>Disponível na</p>
+                        <p>PLAY STORE</p>
+                    </div>
+                </a>
+            </div>
+        </article>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

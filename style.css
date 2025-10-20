@@ -1,0 +1,629 @@
+/* --- Variáveis Globais --- */
+:root {
+    --cor-primaria: #E26F44;
+    --cor-secundaria: #DE5931;
+    --cor-gradiente-1: #8A2922;
+    --cor-fundo-card: #FAE6DA;
+    --cor-texto-claro: white;
+    --cor-texto-escuro: black;
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: "Inter", sans-serif;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Adiciona rolagem suave nativa */
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* --- Animação de Fade-in (JS) --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* menu nav*/
+nav {
+    width: 100vw;
+    height: 15vh;
+    display: flex;
+    justify-content: space-between; /* MODIFICADO */
+    /* gap: 17rem; */ /* REMOVIDO */
+    align-items: center;
+    padding: 0 2rem; 
+    position: relative; /* ADICIONADO */
+}
+
+/* ADICIONADO: Container dos links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6rem; /* Ajuste o gap entre "menu" e "login" */
+    transition: left 0.3s ease-in-out; /* Adicionado para animação mobile */
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+    left: 0; /* MODIFICADO (removido left: 50px) */
+}
+
+.menu>a {
+    font-size: 1.4rem;
+    color: var(--cor-texto-escuro);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.logo-safepet {
+    height: 125px;
+}
+
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.login>a {
+    font-size: 1.4rem;
+    color: var(--cor-texto-escuro);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cadastrar_button {
+    background-color: var(--cor-secundaria);
+    border-bottom: 0;
+    width: 10.5rem;
+    height: 2.5rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+}
+
+.cadastrar_button>a {
+    font-size: 1.4rem;
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- ADICIONADO: Estilos do Hamburger --- */
+.hamburger {
+    display: none; /* Escondido no desktop */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001; /* Fica acima de outros elementos */
+}
+
+.hamburger .bar {
+    width: 2rem;
+    height: 0.25rem;
+    background-color: var(--cor-texto-escuro);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+}
+
+.close-menu {
+    display: none; /* Escondido no desktop */
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 2.5rem;
+    color: var(--cor-texto-escuro);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+/* --- ADICIONADO: Animação do Hamburger (JS) --- */
+/* Quando a nav tiver a classe 'active' */
+nav.active .hamburger .bar:nth-child(1) {
+    transform: rotate(45deg) translate(0.5rem, 0.5rem);
+}
+nav.active .hamburger .bar:nth-child(2) {
+    opacity: 0;
+}
+nav.active .hamburger .bar:nth-child(3) {
+    transform: rotate(-45deg) translate(0.5rem, -0.5rem);
+}
+
+
+/* main */
+.main {
+    min-height: 100vh; /* Permite que a altura se ajuste */
+    height: auto;
+}
+
+.mainContent {
+    min-height: 75vh;
+    height: auto;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.mainTexto {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    margin-left: 8rem;
+    width: 50vw;
+    gap: 20px;
+}
+
+.mainH1 {
+    font-size: 3.5rem;
+}
+
+.mainSpan {
+    color: var(--cor-secundaria);
+    font-weight: 800;
+}
+
+.mainP {
+    font-size: 1.5rem;
+    font-weight: 500;
+    width: 40vw;
+}
+
+.mainImage {
+    width: 50vw;
+    margin-left: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quadradoDeg>img {
+    height: 550px;
+    position: relative;
+    bottom: 50px;
+    left: 20px;
+}
+
+.quadradoDeg {
+    height: 500px;
+    width: 500px;
+    background: linear-gradient(90deg, var(--cor-gradiente-1) 0%, var(--cor-primaria) 100%);
+    border-radius: 20px;
+}
+
+.mainButton {
+    background-color: var(--cor-primaria);
+    border-bottom: 0;
+    width: 40vw;
+    height: 5rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.mainButton:hover {
+    transform: scale(1.03);
+}
+
+.mainButton>a {
+    font-size: 2rem;
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.arrow>img {
+    height: 40px;
+}
+
+/*beneficios*/
+
+.beneficios {
+    min-height: 100vh;
+    height: auto;
+    background-color: var(--cor-primaria);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 60px 20px; /* Adiciona padding lateral */
+}
+
+.beneficios>h2 {
+    font-size: 3rem;
+    color: var(--cor-texto-claro);
+    text-align: center;
+}
+
+.beneficiosCards {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 130px;
+    flex-wrap: wrap;
+}
+
+.cardRastreamento,
+.cardMonitoramento,
+.cardAlerta {
+    width: 280px;
+    min-height: 400px;
+    height: auto;
+    background-color: var(--cor-fundo-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    padding: 20px;
+    gap: 15px; /* Ajustado */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.cardRastreamento:hover,
+.cardMonitoramento:hover,
+.cardAlerta:hover {
+    transform: translateY(-10px);
+}
+
+.cardRastreamento>.rastreamentoTitle,
+.cardMonitoramento>.monitoramentoTitle,
+.cardAlerta>.alertaTitle {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--cor-secundaria);
+    text-align: center;
+}
+
+.cardRastreamento>.rastreamentoText,
+.cardMonitoramento>.monitoramentoText,
+.cardAlerta>.alertaText {
+    font-size: 1.3rem;
+    text-align: center;
+    width: 100%;
+}
+
+.cardRastreamento>img,
+.cardMonitoramento>img,
+.cardAlerta>img {
+    height: 75px;
+}
+
+
+.beneficiosBaixo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    height: auto;
+    padding: 4rem;
+}
+
+.beneficiosText {
+    width: 50vw;
+    position: relative;
+    left: 5rem;
+}
+
+.beneficiosText>h3 {
+    font-size: 3rem;
+}
+
+.beneficiosText>p {
+    font-size: 1.8rem;
+    width: 35rem;
+    margin-top: 25px;
+}
+
+.beneficiosImg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.beneficiosImg>.celulares-landingpage {
+    height: 630px;
+    position: relative;
+    top: 12rem;
+    z-index: 1;
+}
+
+.elipse {
+    height: 370px;
+    position: relative;
+    right: 2rem;
+    bottom: 10.5rem;
+}
+
+.beneficiosButtons {
+    display: flex;
+    margin-top: 50px;
+    gap: 50px;
+}
+
+.buttonApp,
+.buttonPlay {
+    width: 15rem;
+    height: 7rem;
+    background-color: var(--cor-primaria);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    padding: 0 1.5rem;
+    gap: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+    text-decoration: none; /* Adicionado */
+}
+
+.buttonApp:hover,
+.buttonPlay:hover {
+    transform: scale(1.05);
+}
+
+
+.buttonApp>img,
+.buttonPlay>img {
+    height: 3.5rem;
+}
+
+.textApp {
+    color: var(--cor-texto-claro);
+    display: flex;
+    flex-direction: column;
+}
+
+.textApp>p {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.textApp>p:last-child {
+    font-weight: 700;
+    font-size: 1.6rem;
+}
+
+
+/* --- RESPONSIVIDADE --- */
+
+/* Tablets (1024px) */
+@media (max-width: 1024px) {
+    nav {
+        /* gap: 5rem; */ /* Removido */
+        padding: 0 2rem;
+    }
+
+    /* --- ESTILOS DO HAMBURGUER (INÍCIO) --- */
+    .hamburger {
+        display: flex; /* Mostrar o hamburger */
+    }
+    
+    .close-menu {
+        display: block; /* Mostrar o botão de fechar dentro do menu */
+    }
+
+    .nav-links {
+        position: fixed; /* Menu fica sobre a tela */
+        top: 0;
+        left: 100%; /* Começa fora da tela (à direita) */
+        width: 100vw;
+        height: 100vh;
+        background-color: var(--cor-fundo-card); /* Cor de fundo */
+        
+        /* Layout vertical */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        
+        z-index: 1000;
+    }
+    
+    /* ADICIONADO: Estado ativo do menu (JS) */
+    nav.active .nav-links {
+        left: 0; /* Menu desliza para dentro */
+    }
+
+    /* Ajustar links dentro do menu mobile */
+    .menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        left: 0;
+    }
+    .menu > a {
+        font-size: 1.8rem; /* Links maiores */
+    }
+
+    .login {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+    .login > a {
+        font-size: 1.8rem;
+    }
+    /* --- ESTILOS DO HAMBURGUER (FIM) --- */
+
+
+    .mainContent {
+        flex-direction: column-reverse; /* Imagem em cima, texto embaixo */
+        gap: 1rem;
+    }
+
+    .mainTexto {
+        width: 90%;
+        margin-left: 0;
+        align-items: center;
+        text-align: center;
+    }
+
+    .mainP {
+        width: 100%;
+    }
+
+    .mainButton {
+        width: 60%;
+    }
+
+    .mainImage {
+        width: 90%;
+        margin-left: 0;
+    }
+
+    .quadradoDeg {
+        width: 400px;
+        height: 400px;
+    }
+
+    .quadradoDeg>img {
+        height: 450px;
+    }
+
+    .beneficiosBaixo {
+        flex-direction: column-reverse; /* Imagem em cima, texto embaixo */
+        padding: 2rem 1rem;
+    }
+
+    .beneficiosImg {
+        width: 100%;
+    }
+
+    .beneficiosImg>.celulares-landingpage {
+        height: 500px;
+        position: static; /* Reseta posicionamento complexo */
+    }
+    
+    .elipse {
+        display: none; /* Esconde a elipse decorativa */
+    }
+
+    .beneficiosText {
+        width: 90%;
+        position: static; /* Reseta posicionamento */
+        text-align: center;
+    }
+
+    .beneficiosText>p {
+        width: 100%;
+        font-size: 1.5rem;
+    }
+
+    .beneficiosButtons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+/* Celulares (767px) */
+@media (max-width: 767px) {
+    /* Os estilos de 'nav', 'menu' e 'login' abaixo foram removidos 
+       pois agora são controlados pela media query de 1024px 
+       com o menu hambúrguer.
+    */
+    /*
+    nav {
+        flex-direction: column; 
+        height: auto;
+        padding: 1rem 0;
+        gap: 1.5rem;
+    }
+    .menu {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    .login {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    */
+
+    .mainH1 {
+        font-size: 2.5rem; /* Diminui fonte */
+    }
+
+    .mainP {
+        font-size: 1.2rem;
+    }
+
+    .mainButton {
+        width: 80vw;
+    }
+    
+    .mainButton > a {
+        font-size: 1.5rem;
+    }
+
+    .quadradoDeg {
+        width: 300px;
+        height: 300px;
+    }
+
+    .quadradoDeg>img {
+        height: 350px;
+    }
+
+    .beneficiosCards {
+        gap: 30px; /* Diminui gap dos cards */
+    }
+
+    .cardRastreamento,
+    .cardMonitoramento,
+    .cardAlerta {
+        width: 90vw; /* Card ocupa quase toda a largura */
+        min-height: auto;
+        padding: 2rem 1rem;
+    }
+
+    .beneficiosText > h3 {
+        font-size: 2.5rem;
+    }
+
+    .beneficiosImg>.celulares-landingpage {
+        height: 400px;
+    }
+
+    .buttonApp, .buttonPlay {
+        width: 80vw; /* Botões ocupam mais espaço */
+    }
+}
