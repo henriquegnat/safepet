@@ -33,32 +33,33 @@ body {
 }
 
 
-/* menu nav*/
+/* --- MENU NAV CORRIGIDO --- */
 nav {
     width: 100vw;
     height: 15vh;
     display: flex;
-    justify-content: space-between; /* MODIFICADO */
-    /* gap: 17rem; */ /* REMOVIDO */
+    justify-content: space-around; 
     align-items: center;
     padding: 0 2rem; 
-    position: relative; /* ADICIONADO */
+    position: relative; 
 }
 
-/* ADICIONADO: Container dos links */
+/* Container dos links */
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 6rem; /* Ajuste o gap entre "menu" e "login" */
-    transition: left 0.3s ease-in-out; /* Adicionado para animação mobile */
+    gap: 12rem; /* --- CORRIGIDO (aumentei de 6rem para 12rem para dar mais espaço) --- */
+    transition: left 0.3s ease-in-out; 
 }
 
 .menu {
     display: flex;
     gap: 1.5rem;
     position: relative;
-    left: 0; /* MODIFICADO (removido left: 50px) */
+    left: 0; 
 }
+/* --- FIM DA CORREÇÃO DO MENU NAV --- */
+
 
 .menu>a {
     font-size: 1.4rem;
@@ -102,9 +103,9 @@ nav {
     font-weight: bold;
 }
 
-/* --- ADICIONADO: Estilos do Hamburger --- */
+/* --- Estilos do Hamburger --- */
 .hamburger {
-    display: none; /* Escondido no desktop */
+    display: none; 
     flex-direction: column;
     justify-content: space-around;
     width: 2rem;
@@ -113,7 +114,7 @@ nav {
     border: none;
     cursor: pointer;
     padding: 0;
-    z-index: 1001; /* Fica acima de outros elementos */
+    z-index: 1001; 
 }
 
 .hamburger .bar {
@@ -125,7 +126,7 @@ nav {
 }
 
 .close-menu {
-    display: none; /* Escondido no desktop */
+    display: none; 
     position: absolute;
     top: 1.5rem;
     right: 1.5rem;
@@ -137,8 +138,7 @@ nav {
     z-index: 1002;
 }
 
-/* --- ADICIONADO: Animação do Hamburger (JS) --- */
-/* Quando a nav tiver a classe 'active' */
+/* Animação do Hamburger (JS) */
 nav.active .hamburger .bar:nth-child(1) {
     transform: rotate(45deg) translate(0.5rem, 0.5rem);
 }
@@ -152,7 +152,7 @@ nav.active .hamburger .bar:nth-child(3) {
 
 /* main */
 .main {
-    min-height: 100vh; /* Permite que a altura se ajuste */
+    min-height: 100vh; 
     height: auto;
 }
 
@@ -257,7 +257,7 @@ nav.active .hamburger .bar:nth-child(3) {
     align-items: center;
     justify-content: center;
     gap: 50px;
-    padding: 60px 20px; /* Adiciona padding lateral */
+    padding: 60px 20px; 
 }
 
 .beneficios>h2 {
@@ -287,7 +287,7 @@ nav.active .hamburger .bar:nth-child(3) {
     justify-content: center;
     border-radius: 20px;
     padding: 20px;
-    gap: 15px; /* Ajustado */
+    gap: 15px; 
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     text-align: center;
     transition: transform 0.3s ease;
@@ -388,7 +388,7 @@ nav.active .hamburger .bar:nth-child(3) {
     cursor: pointer;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     transition: transform 0.2s ease;
-    text-decoration: none; /* Adicionado */
+    text-decoration: none; 
 }
 
 .buttonApp:hover,
@@ -426,7 +426,6 @@ nav.active .hamburger .bar:nth-child(3) {
 /* Tablets (1024px) */
 @media (max-width: 1024px) {
     nav {
-        /* gap: 5rem; */ /* Removido */
         padding: 0 2rem;
     }
 
@@ -439,25 +438,25 @@ nav.active .hamburger .bar:nth-child(3) {
         display: block; /* Mostrar o botão de fechar dentro do menu */
     }
 
+    /* Esconde o menu desktop e o transforma em menu mobile */
     .nav-links {
-        position: fixed; /* Menu fica sobre a tela */
+        position: fixed; 
         top: 0;
-        left: 100%; /* Começa fora da tela (à direita) */
+        left: 100%; /* Começa fora da tela */
         width: 100vw;
         height: 100vh;
-        background-color: var(--cor-fundo-card); /* Cor de fundo */
+        background-color: var(--cor-fundo-card); 
         
         /* Layout vertical */
-        display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 2.5rem;
+        gap: 2.5rem; /* Gap interno do menu mobile */
         
         z-index: 1000;
     }
     
-    /* ADICIONADO: Estado ativo do menu (JS) */
+    /* Estado ativo do menu (JS) */
     nav.active .nav-links {
         left: 0; /* Menu desliza para dentro */
     }
@@ -468,9 +467,10 @@ nav.active .hamburger .bar:nth-child(3) {
         align-items: center;
         gap: 2rem;
         left: 0;
+        margin-right: 0; /* Reseta a margem no mobile */
     }
     .menu > a {
-        font-size: 1.8rem; /* Links maiores */
+        font-size: 1.8rem; 
     }
 
     .login {
@@ -485,7 +485,7 @@ nav.active .hamburger .bar:nth-child(3) {
 
 
     .mainContent {
-        flex-direction: column-reverse; /* Imagem em cima, texto embaixo */
+        flex-direction: column-reverse; 
         gap: 1rem;
     }
 
@@ -519,7 +519,7 @@ nav.active .hamburger .bar:nth-child(3) {
     }
 
     .beneficiosBaixo {
-        flex-direction: column-reverse; /* Imagem em cima, texto embaixo */
+        flex-direction: column-reverse; 
         padding: 2rem 1rem;
     }
 
@@ -529,16 +529,16 @@ nav.active .hamburger .bar:nth-child(3) {
 
     .beneficiosImg>.celulares-landingpage {
         height: 500px;
-        position: static; /* Reseta posicionamento complexo */
+        position: static; 
     }
     
     .elipse {
-        display: none; /* Esconde a elipse decorativa */
+        display: none; 
     }
 
     .beneficiosText {
         width: 90%;
-        position: static; /* Reseta posicionamento */
+        position: static; 
         text-align: center;
     }
 
@@ -556,30 +556,8 @@ nav.active .hamburger .bar:nth-child(3) {
 
 /* Celulares (767px) */
 @media (max-width: 767px) {
-    /* Os estilos de 'nav', 'menu' e 'login' abaixo foram removidos 
-       pois agora são controlados pela media query de 1024px 
-       com o menu hambúrguer.
-    */
-    /*
-    nav {
-        flex-direction: column; 
-        height: auto;
-        padding: 1rem 0;
-        gap: 1.5rem;
-    }
-    .menu {
-        flex-direction: column;
-        gap: 1rem;
-        align-items: center;
-    }
-    .login {
-        flex-direction: column;
-        gap: 1rem;
-    }
-    */
-
     .mainH1 {
-        font-size: 2.5rem; /* Diminui fonte */
+        font-size: 2.5rem; 
     }
 
     .mainP {
@@ -604,13 +582,13 @@ nav.active .hamburger .bar:nth-child(3) {
     }
 
     .beneficiosCards {
-        gap: 30px; /* Diminui gap dos cards */
+        gap: 30px; 
     }
 
     .cardRastreamento,
     .cardMonitoramento,
     .cardAlerta {
-        width: 90vw; /* Card ocupa quase toda a largura */
+        width: 90vw; 
         min-height: auto;
         padding: 2rem 1rem;
     }
@@ -624,6 +602,6 @@ nav.active .hamburger .bar:nth-child(3) {
     }
 
     .buttonApp, .buttonPlay {
-        width: 80vw; /* Botões ocupam mais espaço */
+        width: 80vw; 
     }
 }
