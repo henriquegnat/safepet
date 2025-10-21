@@ -52,6 +52,38 @@ nav {
     transition: left 0.3s ease-in-out; 
 }
 
+/* --- EFEITO HOVER NAV LINKS --- */
+.menu > a,
+.login > a#login-link { /* Alvo nos links do menu e no link de Login */
+    position: relative; /* Essencial para posicionar o ::after */
+    transition: transform 0.3s ease; /* Transição para o efeito de "aumentar" */
+    padding-bottom: 5px; /* Cria um espaço para a linha não grudar no texto */
+}
+
+.menu > a::after,
+.login > a#login-link::after {
+    content: '';
+    position: absolute;
+    width: 100%; /* Linha terá 100% da largura do link */
+    height: 2px;
+    background-color: var(--cor-primaria); /* Usa sua cor primária */
+    bottom: 0;
+    left: 0;
+    transform: scaleX(0); /* Começa "invisível" (escala 0 no eixo X) */
+    transform-origin: center; /* A animação cresce a partir do centro */
+    transition: transform 0.3s ease-out; /* Transição suave para a linha */
+}
+
+.menu > a:hover,
+.login > a#login-link:hover {
+    transform: scale(1.05); /* Aumenta o link em 5% */
+}
+
+.menu > a:hover::after,
+.login > a#login-link:hover::after {
+    transform: scaleX(1); /* Mostra a linha (escala 100% no eixo X) */
+}
+
 .menu {
     display: flex;
     gap: 1.5rem;
@@ -330,21 +362,24 @@ nav.active .hamburger .bar:nth-child(3) {
     min-height: 100vh;
     height: auto;
     padding: 4rem;
+    gap: 10rem; /* ADICIONADO: Cria um espaço seguro entre a imagem e o texto */
+    flex-wrap: wrap; /* ADICIONADO: Permite que os itens quebrem a linha em telas médias */
 }
 
 .beneficiosText {
-    width: 50vw;
-    position: relative;
-    left: 5rem;
+    flex-basis: 45%; 
+    max-width: 500px; /* Limita a largura máxima do texto */
+    min-width: 300px; /* Largura mínima antes de quebrar a linha */
 }
 
 .beneficiosText>h3 {
     font-size: 3rem;
 }
 
-.beneficiosText>p {
+.beneficiosText>p { 
     font-size: 1.8rem;
-    width: 35rem;
+    max-width: 35rem; /* NOVO: Usa max-width para ser flexível */
+    width: 100%; /* NOVO: Ocupa 100% do container .beneficiosText */
     margin-top: 25px;
 }
 
@@ -352,6 +387,11 @@ nav.active .hamburger .bar:nth-child(3) {
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    /* NOVO: Define a largura base, mas permite crescer/encolher */
+    flex-basis: 45%;
+    max-width: 600px; /* Um pouco mais de espaço para a imagem */
+    min-width: 300px; /* Largura mínima antes de quebrar a linha */
 }
 
 .beneficiosImg>.celulares-landingpage {
@@ -364,7 +404,7 @@ nav.active .hamburger .bar:nth-child(3) {
 .elipse {
     height: 370px;
     position: relative;
-    right: 2rem;
+    right: 0rem;
     bottom: 10.5rem;
 }
 
@@ -521,6 +561,7 @@ nav.active .hamburger .bar:nth-child(3) {
     .beneficiosBaixo {
         flex-direction: column-reverse; 
         padding: 2rem 1rem;
+        gap: 3rem;
     }
 
     .beneficiosImg {
